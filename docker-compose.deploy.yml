@@ -1,0 +1,6 @@
+services:
+  app:
+    image: localhost:8081/docker/kobrijk/pipeline-lab:${APP_VERSION:-latest}
+    ports:
+      - "127.0.0.1:8080:8000"
+    restart: unless-stopped

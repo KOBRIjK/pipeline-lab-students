@@ -1,0 +1,56 @@
+deploy-a-0.2.0.txt
+NAME                          IMAGE                                                    COMMAND                  SERVICE   CREATED        STATUS                  PORTS
+pipeline-lab-students-app-1   localhost:8081/docker-release-local/pipeline-lab:0.2.0   "python -m flask --a…"   app       1 second ago   Up Less than a second   127.0.0.1:8080->8000/tcp
+{"status":"ok"}
+{"service":"demo-app","version":"0.2.0"}
+Elapsed seconds: 1,82
+
+deploy-b-0.3.0.txt
+{"status":"ok"}
+{"api_revision":2,"service":"demo-app","version":"0.3.0"}
+21:44:57 [Info] Promoted image pipeline-lab to: docker-release-local repository.
+21:44:57 [Info] Found 10 artifacts.
+    "path": "docker-release-local/pipeline-lab/0.3.0/manifest.json",
+NAME                          IMAGE                                                    COMMAND                  SERVICE   CREATED         STATUS                  PORTS
+pipeline-lab-students-app-1   localhost:8081/docker-release-local/pipeline-lab:0.3.0   "python -m flask --a…"   app       4 seconds ago   Up Less than a second   127.0.0.1:8080->8000/tcp
+{"status":"ok"}
+{"api_revision":2,"service":"demo-app","version":"0.3.0"}
+Elapsed seconds: 9,00
+
+deploy-c-0.2.0.txt
+NAME                          IMAGE                                                    COMMAND                  SERVICE   CREATED         STATUS                  PORTS
+pipeline-lab-students-app-1   localhost:8081/docker-release-local/pipeline-lab:0.2.0   "python -m flask --a…"   app       4 seconds ago   Up Less than a second   127.0.0.1:8080->8000/tcp
+{"status":"ok"}
+{"service":"demo-app","version":"0.2.0"}
+Elapsed seconds: 5,19
+
+deploy-d-1.0.0.txt
+{"status":"ok"}
+{"api_revision":2,"service":"demo-app","version":"1.0.0"}
+21:45:11 [Info] Promoted image pipeline-lab to: docker-release-local repository.
+21:45:11 [Info] Found 10 artifacts.
+    "path": "docker-release-local/pipeline-lab/1.0.0/manifest.json",
+NAME                          IMAGE                                                    COMMAND                  SERVICE   CREATED         STATUS                  PORTS
+pipeline-lab-students-app-1   localhost:8081/docker-release-local/pipeline-lab:1.0.0   "python -m flask --a…"   app       4 seconds ago   Up Less than a second   127.0.0.1:8080->8000/tcp
+{"status":"ok"}
+{"api_revision":2,"service":"demo-app","version":"1.0.0"}
+Elapsed seconds: 9,01
+
+deploy-e-1.0.1.txt
+{"status":"ok"}
+{"api_revision":2,"service":"demo-app","version":"1.0.1"}
+21:45:20 [Info] Promoted image pipeline-lab to: docker-release-local repository.
+21:45:20 [Info] Found 10 artifacts.
+    "path": "docker-release-local/pipeline-lab/1.0.1/manifest.json",
+NAME                          IMAGE                                                    COMMAND                  SERVICE   CREATED         STATUS                  PORTS
+pipeline-lab-students-app-1   localhost:8081/docker-release-local/pipeline-lab:1.0.1   "python -m flask --a…"   app       4 seconds ago   Up Less than a second   127.0.0.1:8080->8000/tcp
+{"status":"ok"}
+{"api_revision":2,"service":"demo-app","version":"1.0.1"}
+Elapsed seconds: 9,09
+
+deploy-f-1.0.0.txt
+NAME                          IMAGE                                                    COMMAND                  SERVICE   CREATED         STATUS                  PORTS
+pipeline-lab-students-app-1   localhost:8081/docker-release-local/pipeline-lab:1.0.0   "python -m flask --a…"   app       3 seconds ago   Up Less than a second   127.0.0.1:8080->8000/tcp
+{"status":"ok"}
+{"api_revision":2,"service":"demo-app","version":"1.0.0"}
+Elapsed seconds: 5,15

@@ -15,6 +15,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: app/requirements-dev.txt
       - run: python -m pip install -r app/requirements-dev.txt
       - run: ruff check app
       - run: pytest app/tests -v
@@ -29,8 +31,15 @@ jobs:
       IMAGE: ghcr.io/kobrijk/pipeline-lab
     steps:
       - uses: actions/checkout@v4
-      - name: Build image
-        run: docker build --build-arg APP_VERSION=$GITHUB_SHA -t "$IMAGE:$GITHUB_SHA" app
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: app
+          load: true
+          tags: ${{ env.IMAGE }}:${{ github.sha }}
+          build-args: APP_VERSION=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
       - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:

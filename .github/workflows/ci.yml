@@ -18,3 +18,19 @@ jobs:
       - run: python -m pip install -r app/requirements-dev.txt
       - run: ruff check app
       - run: pytest app/tests -v
+
+  docker:
+    needs: lint-test
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/kobrijk/pipeline-lab
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build --build-arg APP_VERSION=$GITHUB_SHA -t "$IMAGE:$GITHUB_SHA" app
+      - name: Scan image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:${{ github.sha }}
+          severity: CRITICAL
+          exit-code: "1"

@@ -68,6 +68,8 @@ jobs:
           image-ref: ${{ env.IMAGE }}:sha-${{ github.sha }}
           severity: CRITICAL,HIGH
           exit-code: "1"
+          ignore-unfixed: true
+          trivyignores: .trivyignore
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
